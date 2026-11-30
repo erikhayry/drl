@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "playwright test --pass-with-no-tests"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +19,7 @@
   "packageManager": "pnpm@12.23.0",
   "type": "module",
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "peppeli": "github:erikhayry/peppeli#v1"
   }
 }

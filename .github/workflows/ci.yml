@@ -25,6 +25,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
 
       # Fails the PR if an agent's commit touches peppeli.config.json, .github/ or .claude/.
       - run: pnpm exec peppeli check-agent-commits "origin/${{ github.base_ref }}...HEAD"
@@ -34,3 +35,23 @@ jobs:
       - run: pnpm exec peppeli changelog check
 
       - run: pnpm run test
+
+      # The failed tests as a Markdown list: shown on the run's summary page, and
+      # uploaded as `ci-failures` so peppeli can send them back to the developer.
+      - name: List failed tests
+        if: failure()
+        run: |
+          pnpm exec peppeli ci-failures test-results/results.json > ci-failures.md
+          cat ci-failures.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ci-failures
+          path: ci-failures.md
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: test-results/
+          if-no-files-found: ignore

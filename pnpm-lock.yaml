@@ -185,11 +185,19 @@ importers:
 
   .:
     devDependencies:
+      '@playwright/test':
+        specifier: ^1.65.1
+        version: 1.65.1
       peppeli:
         specifier: github:erikhayry/peppeli#v1
         version: https://codeload.github.com/erikhayry/peppeli/tar.gz/19a4e4b4cbcbf6b5c66c942ca74804b34a4ca162
 
 packages:
+
+  '@playwright/test@1.65.1':
+    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   peppeli@https://codeload.github.com/erikhayry/peppeli/tar.gz/19a4e4b4cbcbf6b5c66c942ca74804b34a4ca162:
     resolution: {gitHosted: true, integrity: sha512-uaLpxWo0jdAn6im+rhLxmtTh2IOWV7x7s+0xsfuQOmRzswau4Vz4dXcp4dHTSlnECEWgl2ZK5oFkJ5hXYFvalg==, tarball: https://codeload.github.com/erikhayry/peppeli/tar.gz/19a4e4b4cbcbf6b5c66c942ca74804b34a4ca162}
@@ -197,6 +205,26 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  playwright-core@1.65.1:
+    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.65.1:
+    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
 snapshots:
 
+  '@playwright/test@1.65.1':
+    dependencies:
+      playwright: 1.65.1
+
   peppeli@https://codeload.github.com/erikhayry/peppeli/tar.gz/19a4e4b4cbcbf6b5c66c942ca74804b34a4ca162: {}
+
+  playwright-core@1.65.1: {}
+
+  playwright@1.65.1:
+    dependencies:
+      playwright-core: 1.65.1

@@ -1,0 +1,13 @@
+{
+	"extraKnownMarketplaces": {
+		"peppeli": {
+			"source": {
+				"source": "github",
+				"repo": "erikhayry/peppeli"
+			}
+		}
+	},
+	"enabledPlugins": {
+		"peppeli@peppeli": true
+	}
+}

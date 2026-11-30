@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # check-agent-commits diffs against the base branch, so it needs history.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Fails the PR if an agent's commit touches peppeli.config.json, .github/ or .claude/.
+      - run: pnpm exec peppeli check-agent-commits "origin/${{ github.base_ref }}...HEAD"
+        if: github.event_name == 'pull_request'
+
+      - run: pnpm exec peppeli check-requirements
+      - run: pnpm exec peppeli changelog check
+
+      - run: pnpm run test

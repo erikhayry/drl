@@ -1,0 +1,24 @@
+{
+	"$schema": "https://raw.githubusercontent.com/erikhayry/peppeli/v1/peppeli.schema.json",
+	"defaultBranch": "main",
+	"ci": {
+		"workflow": "ci.yml",
+		"name": "CI",
+		"check": "test"
+	},
+	"commands": {
+		"checks": [
+			"pnpm exec peppeli check-requirements",
+			"pnpm exec peppeli changelog check"
+		],
+		"test": "pnpm run test",
+		"testOne": ""
+	},
+	"setup": {
+		"node": "24",
+		"pnpm": "12.23.0",
+		"commands": [
+			"pnpm install --frozen-lockfile"
+		]
+	}
+}

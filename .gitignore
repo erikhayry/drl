@@ -1,0 +1,4 @@
+# Comment and PR bodies written by agents (peppeli)
+.agent-tmp/
+
+node_modules/

@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test --pass-with-no-tests"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsc --noEmit && playwright test"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +22,13 @@
   "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "peppeli": "github:erikhayry/peppeli#v1"
+    "@types/node": "^26.6.11",
+    "peppeli": "github:erikhayry/peppeli#v1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@c89ceca",
+    "effect": "4.1.7"
   }
 }

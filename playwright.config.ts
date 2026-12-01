@@ -23,11 +23,14 @@ export default defineConfig({
 		trace: 'on-first-retry',
 	},
 	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-	webServer: scripts.dev
+	// Spread, not `webServer: undefined`: exactOptionalPropertyTypes rejects that.
+	...(scripts.dev
 		? {
-				command: `pnpm run dev --port ${PORT} --strictPort`,
-				url: `http://localhost:${PORT}`,
-				reuseExistingServer: !process.env.CI,
+				webServer: {
+					command: `pnpm run dev --port ${PORT} --strictPort`,
+					url: `http://localhost:${PORT}`,
+					reuseExistingServer: !process.env.CI,
+				},
 			}
-		: undefined,
+		: {}),
 });

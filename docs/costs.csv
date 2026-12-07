@@ -1,0 +1,8 @@
+date,issue,skill,target,model,turns,input_tokens,output_tokens,cache_read_tokens,cache_write_tokens,cost_usd,duration_s,conclusion,run_url
+2026-11-30,1,plan,1,,,,,,,,,failure,https://github.com/erikhayry/drl/actions/runs/46514178982
+2026-11-30,1,plan,1,claude-opus-5-5,15,16,3160,439151,54299,0.5855,32,success,https://github.com/erikhayry/drl/actions/runs/46516290183
+2026-12-01,1,plan,1,claude-opus-5-5,22,22,4131,645429,55955,0.6594,39,success,https://github.com/erikhayry/drl/actions/runs/46595751397
+2026-12-01,1,test,1,claude-sonnet-5-5,6,12,2029,316292,51366,0.2574,36,success,https://github.com/erikhayry/drl/actions/runs/46595966441
+2026-12-01,1,develop,1,claude-haiku-5-5,27,54,12697,2038426,74317,0.0416,88,success,https://github.com/erikhayry/drl/actions/runs/46596168869
+2026-12-01,1,reviewer,1,claude-sonnet-5-5,9,16,2204,446756,51526,0.2729,34,success,https://github.com/erikhayry/drl/actions/runs/46596583462
+2026-12-01,,tech-lead,reconcile 2,claude-sonnet-5-5,5,8,1037,179783,44623,0.2069,17,success,https://github.com/erikhayry/drl/actions/runs/46756721758

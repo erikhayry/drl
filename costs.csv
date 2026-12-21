@@ -10,3 +10,5 @@ date,issue,skill,target,model,turns,input_tokens,output_tokens,cache_read_tokens
 2026-12-07,,automate,audit,claude-sonnet-5-5,8,14,1271,340205,42827,0.2181,17,success,https://github.com/erikhayry/drl/actions/runs/47896840806
 2026-12-15,,tech-lead,audit,claude-sonnet-5-5,26,20,2900,567214,52818,0.2970,26,success,https://github.com/erikhayry/drl/actions/runs/49436607300
 2026-12-15,,automate,audit,claude-sonnet-5-5,5,8,769,174085,41608,0.1915,8,success,https://github.com/erikhayry/drl/actions/runs/49436607300
+2026-12-21,,tech-lead,audit,claude-sonnet-5-5,24,20,3616,523997,47531,0.2787,32,success,https://github.com/erikhayry/drl/actions/runs/50826263350
+2026-12-21,,automate,audit,claude-sonnet-5-5,6,10,933,229688,42112,0.2008,10,success,https://github.com/erikhayry/drl/actions/runs/50826263350
